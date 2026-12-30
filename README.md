@@ -1,109 +1,50 @@
-🚗 Rentigo – Vehicle Rental Platform
+# RENTIGO
+### Vehicle Rental Management System
 
-A Smart and User-Friendly Vehicle Rental Web Application
+A modern web-based vehicle rental platform designed to simplify vehicle discovery, booking, and management.
 
-Rentigo is a web-based vehicle rental platform developed using Python Flask, SQLite, HTML, CSS, and JavaScript. It allows users to explore available vehicles, view vehicle details, and submit rental booking requests through a simple and user-friendly interface.
+**Built With:** Python | Flask | SQLite | HTML5 | CSS3 | JavaScript
 
-The platform also provides an admin dashboard to manage vehicle listings and customer bookings efficiently.
+---
 
-✨ Features
+## Overview
 
-👤 User Features
+Rentigo is a web-based vehicle rental management system developed using Python Flask.
 
-User Registration and Login
+It allows users to browse available vehicles, explore vehicle details, and submit booking requests. The platform also provides an administrative dashboard to manage vehicles and customer bookings.
 
-Browse Available Vehicles
+## Key Features
 
-View Vehicle Details
+### User Module
+- User Registration and Login
+- Browse Available Vehicles
+- View Vehicle Details
+- Submit Rental Booking Requests
+- View Personal Booking History
+- Secure Password Hashing
 
-Submit Vehicle Booking Requests
+### Admin Module
+- Admin Dashboard
+- Add New Vehicles
+- Update Vehicle Information
+- Delete Vehicle Listings
+- View Customer Bookings
+- Approve or Reject Booking Requests
 
-View My Bookings
+## Technology Stack
 
-Secure Password Hashing
+| Layer | Technology |
+|---|---|
+| Backend | Python, Flask |
+| Database | SQLite |
+| ORM | Flask-SQLAlchemy |
+| Frontend | HTML5, CSS3 |
+| Scripting | JavaScript |
+| Security | Werkzeug Password Hashing |
 
-🛠️ Admin Features
+## Project Structure
 
-Admin Dashboard
-
-Add New Vehicles
-
-Edit Vehicle Details
-
-Delete Vehicle Listings
-
-View Customer Bookings
-
-Approve or Reject Booking Requests
-
-💻 Technology Stack
-
-Technology
-
-Purpose
-
-Python
-
-Backend Programming
-
-Flask
-
-Web Framework
-
-Flask-SQLAlchemy
-
-Database Integration
-
-SQLite
-
-Database Management
-
-HTML5
-
-Webpage Structure
-
-CSS3
-
-Styling and Design
-
-JavaScript
-
-Frontend Interactions
-
-⚙️ Installation & Setup
-
-Follow these steps to run the project locally.
-
-1. Clone the Repository
-
-git clone https://github.com/vaibhavgotpagar/Rentigo.git
-
-2. Navigate to the Project Directory
-
-cd Rentigo
-
-3. Create a Virtual Environment
-
-python -m venv venv
-
-4. Activate Virtual Environment (Windows)
-
-.\venv\Scripts\Activate.ps1
-
-5. Install Dependencies
-
-pip install -r requirements.txt
-
-6. Run the Application
-
-python app.py
-
-7. Open in Browser
-
-http://127.0.0.1:5000
-
-📂 Project Structure
-
+```text
 Rentigo/
 │
 ├── app.py
@@ -117,43 +58,75 @@ Rentigo/
 │   └── images/
 │
 └── templates/
+```
 
-🔄 Application Workflow
+## Installation and Setup
 
-Users register or log in to the platform.
+**1. Clone the repository**
 
-Users browse available vehicles.
+```bash
+git clone https://github.com/vaibhavgotpagar/Rentigo.git
+```
 
-Users view vehicle details.
+**2. Navigate to the project**
 
-Users submit booking requests.
+```bash
+cd Rentigo
+```
 
-Admin reviews customer booking requests.
+**3. Create a virtual environment**
 
-Admin approves or rejects bookings.
+```bash
+python -m venv venv
+```
 
-🎯 Project Objective
+**4. Activate the environment**
 
-The objective of Rentigo is to simplify the vehicle rental process by providing a centralized platform for browsing vehicles, managing bookings, and handling administrative operations efficiently.
+```powershell
+.\venv\Scripts\Activate.ps1
+```
 
-🚀 Future Enhancements
+**5. Install dependencies**
 
-Online Payment Integration
+```bash
+pip install -r requirements.txt
+```
 
-Vehicle Availability Calendar
+**6. Start the application**
 
-Advanced Search and Filters
+```bash
+python app.py
+```
 
-Customer Reviews and Ratings
+Open your browser and visit:
 
-Email and SMS Notifications
+`http://127.0.0.1:5000`
 
-Responsive Mobile Experience
+## Application Workflow
 
-👨‍💻 Developer
+1. User creates an account or logs in.
+2. User explores available vehicles.
+3. User selects a vehicle and submits a booking request.
+4. Admin reviews the booking request.
+5. Admin approves or rejects the request.
 
-Vaibhav Gotpagar
+## Future Improvements
 
-GitHub: @vaibhavgotpagar
+- Online Payment Integration
+- Advanced Vehicle Search and Filters
+- Vehicle Availability Calendar
+- Customer Reviews and Ratings
+- Email Notifications
+- Improved Mobile Responsiveness
 
-Project Repository: Rentigo
+## Developer
+
+**Vaibhav Gotpagar**
+
+GitHub: [vaibhavgotpagar](https://github.com/vaibhavgotpagar)
+
+Project: [Rentigo Repository](https://github.com/vaibhavgotpagar/Rentigo)
+
+---
+
+**RENTIGO — Making Vehicle Rentals Simpler.**

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Rentigo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">Rentigo<span>.</span></a>
+        <div class="nav-actions">
+            <span class="welcome-user">Admin Panel</span>
+            <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+        </div>
+    </nav>
+</header>
+
+<main class="admin-page">
+<div style="margin: 20px 0;">
+    <a href="{{ url_for('manage_vehicles') }}" class="primary-btn">Manage Vehicles ?</a>
+</div>
+
+    <div class="booking-heading">
+        <p class="eyebrow">RENTIGO MANAGEMENT</p>
+        <h1>Admin <span>Dashboard.</span></h1>
+        <p>Manage customers and vehicle booking requests.</p>
+    </div>
+
+    <section class="admin-stats">
+        <div class="admin-stat"><span>Total Users</span><h2>{{ users|length }}</h2></div>
+        <div class="admin-stat"><span>Total Bookings</span><h2>{{ bookings|length }}</h2></div>
+        <div class="admin-stat"><span>Pending</span><h2>{{ bookings|selectattr('status', 'equalto', 'Pending')|list|length }}</h2></div>
+        <div class="admin-stat"><span>Approved</span><h2>{{ bookings|selectattr('status', 'equalto', 'Approved')|list|length }}</h2></div>
+        <div class="admin-stat"><span>Rejected</span><h2>{{ bookings|selectattr('status', 'equalto', 'Rejected')|list|length }}</h2></div>
+        <div class="admin-stat"><span>Cancelled</span><h2>{{ bookings|selectattr('status', 'equalto', 'Cancelled')|list|length }}</h2></div>
+    </section>
+
+    <section class="admin-section">
+        <h2>Booking Requests</h2>
+
+        <select id="bookingFilter" class="booking-filter">
+            <option value="All">All Bookings</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+        {% if bookings %}
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Customer</th><th>Vehicle</th>
+                        <th>Pickup</th><th>Return</th><th>Status</th><th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for booking in bookings %}
+                    <tr data-status="{{ booking.status }}">
+                        <td>#{{ booking.id }}</td>
+                        <td>{{ booking.user.name }}</td>
+                        <td>{{ booking.vehicle_name }}</td>
+                        <td>{{ booking.start_date.strftime('%d %b %Y') }}</td>
+                        <td>{{ booking.end_date.strftime('%d %b %Y') }}</td>
+                        <td><span class="admin-status">{{ booking.status }}</span></td>
+                        <td>
+                            {% if booking.status == 'Pending' %}
+                            <div class="admin-actions">
+                                <form method="POST" action="{{ url_for('update_booking', booking_id=booking.id, action='approve') }}">
+                                    <button class="approve-btn" type="submit">Approve</button>
+                                </form>
+                                <form method="POST" action="{{ url_for('update_booking', booking_id=booking.id, action='reject') }}">
+                                    <button class="reject-btn" type="submit">Reject</button>
+                                </form>
+                            </div>
+                            {% else %}
+                            <span class="admin-status">{{ booking.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="admin-empty">No booking requests yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="admin-section">
+        <h2>Registered Users</h2>
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr>
+                </thead>
+                <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>#{{ user.id }}</td>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.role }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const filter = document.getElementById("bookingFilter");
+
+    filter.addEventListener("change", function () {
+        const selected = filter.value;
+
+        document.querySelectorAll("tr[data-status]").forEach(function (row) {
+            row.style.display =
+                selected === "All" || row.dataset.status === selected ? "" : "none";
+        });
+    });
+});
+</script>
+</body>
+</html>

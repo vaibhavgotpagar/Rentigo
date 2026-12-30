@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Vehicles | Rentigo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header><nav class="navbar">
+    <h2 class="logo">Rentigo<span>.</span></h2>
+    <div class="nav-actions">
+        <a href="{{ url_for('admin_dashboard') }}" class="login-link">Dashboard</a>
+        <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+    </div>
+</nav></header>
+
+<main class="admin-section">
+    <h2>Vehicle Management</h2>
+    <h3>Add New Vehicle</h3>
+    <form method="POST" class="vehicle-form">
+        <input type="text" name="name" placeholder="Vehicle Name" required>
+        <input type="text" name="description" placeholder="Description" required>
+        <input type="number" name="price" placeholder="Price per day (₹)" min="1" required>
+        <input type="url" name="image" placeholder="Vehicle Image URL" required>
+        <button type="submit" class="approve-btn">Add Vehicle</button>
+    </form>
+
+    <h3>Available Vehicles</h3>
+    <div class="vehicle-grid">
+        {% for vehicle in vehicles %}
+        <div class="vehicle-card">
+            <img src="{{ vehicle.image }}" alt="{{ vehicle.name }}">
+            <div class="card-content">
+                <h3>{{ vehicle.name }}</h3>
+                <p>{{ vehicle.description }}</p>
+                <h3>₹{{ vehicle.price }} <small>/ day</small></h3>
+                <a href="{{ url_for('edit_vehicle', vehicle_id=vehicle.id) }}" class="primary-btn">Edit</a>
+                <form method="POST" action="{{ url_for('delete_vehicle', vehicle_id=vehicle.id) }}" onsubmit="return confirm('Delete this vehicle?');">
+                    <button type="submit" class="reject-btn">Delete</button>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <p>No vehicles available.</p>
+        {% endfor %}
+    </div>
+</main>
+</body>
+</html>

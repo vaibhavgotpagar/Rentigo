@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Ride | Rentigo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">Rentigo<span>.</span></a>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('home') }}#vehicles">Vehicles</a>
+        </div>
+        <div class="nav-actions">
+            <span class="welcome-user">Welcome, {{ session.get('user_name') }}</span>
+            <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+        </div>
+    </nav>
+</header>
+
+<main class="booking-page">
+    <div class="booking-heading">
+        <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+        <h1>Reserve Your <span>Ride.</span></h1>
+        <p>Choose your dates and submit your booking request.</p>
+    </div>
+
+    <div class="booking-card">
+        <div class="booking-vehicle">
+            <span class="eyebrow">SELECTED VEHICLE</span>
+            <h2>{{ vehicle_name }}</h2>
+            <p>Premium Rentigo Collection</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('book_vehicle', vehicle_name=vehicle_name) }}">
+            <div class="booking-field">
+                <label for="start_date">Pickup Date</label>
+                <input type="date" id="start_date" name="start_date" min="{{ today }}" required>
+            </div>
+
+            <div class="booking-field">
+                <label for="end_date">Return Date</label>
+                <input type="date" id="end_date" name="end_date" min="{{ today }}" required>
+            </div>
+
+            <button type="submit">Confirm Booking Request →</button>
+        </form>
+
+        <a class="booking-back" href="{{ url_for('home') }}#vehicles">← Back to vehicles</a>
+    </div>
+</main>
+
+<footer>
+    <a href="{{ url_for('home') }}" class="footer-logo">Rentigo<span>.</span></a>
+    <p>Premium rides. Unforgettable journeys.</p>
+</footer>
+
+<script>
+const pickup = document.getElementById("start_date");
+const drop = document.getElementById("end_date");
+
+pickup.addEventListener("change", function () {
+    drop.min = pickup.value;
+    if (drop.value && drop.value < pickup.value) {
+        drop.value = pickup.value;
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | Rentigo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">Rentigo<span>.</span></a>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('home') }}#vehicles">Vehicles</a>
+        </div>
+        <div class="nav-actions">
+            <span class="welcome-user">Welcome, {{ session.get('user_name') }}</span>
+            <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+        </div>
+    </nav>
+</header>
+
+<main class="booking-page">
+    <div class="booking-heading">
+        <p class="eyebrow">YOUR RENTIGO ACCOUNT</p>
+        <h1>My <span>Bookings.</span></h1>
+        <p>Track all your vehicle booking requests.</p>
+    </div>
+
+    <div class="my-bookings-container">
+        {% if bookings %}
+            {% for booking in bookings %}
+            <div class="my-booking-card">
+                <div>
+                    <span class="eyebrow">BOOKING #{{ booking.id }}</span>
+                    <h2>{{ booking.vehicle_name }}</h2>
+                    <p>Pickup: {{ booking.start_date.strftime('%d %b %Y') }}</p>
+                    <p>Return: {{ booking.end_date.strftime('%d %b %Y') }}</p>
+                </div>
+
+                <div class="booking-status-area">
+                    <span class="booking-status status-{{ booking.status|lower }}">
+                        {{ booking.status }}
+                    </span>
+
+                    {% if booking.status == "Pending" %}
+                    <form method="POST" action="{{ url_for('cancel_booking', booking_id=booking.id) }}" onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+                        <button type="submit" class="reject-btn">Cancel Booking</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="booking-empty">
+                <h2>No bookings yet</h2>
+                <p>Your vehicle booking requests will appear here.</p>
+                <a href="{{ url_for('home') }}#vehicles" class="nav-btn">Explore Vehicles</a>
+            </div>
+        {% endif %}
+    </div>
+</main>
+
+<footer>
+    <a href="{{ url_for('home') }}" class="footer-logo">Rentigo<span>.</span></a>
+    <p>Premium rides. Unforgettable journeys.</p>
+</footer>
+
+</body>
+</html>
+

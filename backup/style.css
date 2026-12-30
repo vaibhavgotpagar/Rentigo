@@ -1,0 +1,26 @@
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.login-link {
+    text-decoration: none;
+    color: #333;
+    font-weight: 700;
+}
+
+.welcome-user {
+    font-weight: 700;
+    color: #20232a;
+}
+
+@media (max-width: 600px) {
+    .nav-actions {
+        gap: 8px;
+    }
+
+    .welcome-user {
+        font-size: 12px;
+    }
+}
